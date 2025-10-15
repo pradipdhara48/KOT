@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bongo Bite - Delivery Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        
+        .order-details {
+            padding: 25px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: #ff6b35;
+        }
+        
+        .input-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #ff6b35;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+        }
+        
+        .contact-btn {
+            position: absolute;
+            right: 10px;
+            top: 38px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .contact-btn:hover {
+            background: #2980b9;
+        }
+        
+        .item-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .item-name {
+            flex: 2;
+        }
+        
+        .item-quantity, .item-price {
+            flex: 1;
+        }
+        
+        .buttons-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        
+        .add-item-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            background-color: #3498db;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .add-item-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .reset-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            background-color: #e74c3c;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        
+        .reset-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .charges-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px 0;
+        }
+        
+        .grand-total {
+            font-weight: bold;
+            font-size: 20px;
+            border-top: 2px dashed #ccc;
+            padding-top: 15px;
+            margin-top: 15px;
+            color: #e74c3c;
+        }
+        
+        .preview-section {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #eee;
+        }
+        
+        .preview-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 20px;
+            color: #333;
+        }
+        
+        .preview-content {
+            white-space: pre-line;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            background-color: white;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            max-height: 350px;
+            overflow-y: auto;
+            font-size: 15px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .copy-btn, .share-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            transition: background-color 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .copy-btn {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .copy-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .share-btn {
+            background-color: #9b59b6;
+            color: white;
+        }
+        
+        .share-btn:hover {
+            background-color: #8e44ad;
+        }
+        
+        .copy-btn:active, .share-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .delete-item {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-left: 10px;
+        }
+        
+        .items-list {
+            margin-top: 15px;
+        }
+        
+        .item-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .item-display:last-child {
+            border-bottom: none;
+        }
+        
+        .item-info {
+            display: flex;
+            flex: 1;
+            justify-content: space-between;
+        }
+        
+        .datetime {
+            text-align: center;
+            margin-top: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .whatsapp-note {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .whatsapp-note span {
+            color: #ff6b35;
+            font-weight: 600;
+        }
+        
+        .discount-section {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .discount-type {
+            flex: 1;
+        }
+        
+        .discount-value {
+            flex: 1;
+        }
+        
+        .discount-display {
+            color: #27ae60;
+            font-weight: 600;
+        }
+        
+        .payment-section {
+            margin-top: 20px;
+        }
+        
+        .payment-method {
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            background-color: #e8f4fc;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .contact-info.show {
+            display: block;
+        }
+        
+        .contact-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .contact-name-phone {
+            flex: 1;
+        }
+        
+        .clear-contact {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        .api-info {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #856404;
+        }
+        
+        .api-info h4 {
+            margin-bottom: 8px;
+            color: #856404;
+        }
+        
+        .api-info ul {
+            margin-left: 20px;
+        }
+        
+        .hide-prices-section {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .hide-prices-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .hide-prices-checkbox input {
+            width: auto;
+            transform: scale(1.2);
+        }
+        
+        @media (max-width: 480px) {
+            .item-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .discount-section {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .buttons-row {
+                flex-direction: column;
+            }
+            
+            .reset-btn {
+                align-self: flex-end;
+                width: auto;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>BONGO BITE</h1>
+            <p>Delivery Service</p>
+        </div>
+        
+        <div class="order-details">
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-user"></i> Customer Information
+                </div>
+                <div class="input-group">
+                    <label for="customer-name">Customer Name</label>
+                    <input type="text" id="customer-name" placeholder="Enter customer name or select from contacts">
+                    <button class="contact-btn" id="contact-btn">
+                        <i class="fas fa-address-book"></i> Contacts
+                    </button>
+                </div>
+                <div class="input-group">
+                    <label for="mobile-number">Mobile Number</label>
+                    <input type="text" id="mobile-number" placeholder="Enter mobile number">
+                </div>
+                <div class="input-group">
+                    <label for="location">Delivery Location</label>
+                    <input type="text" id="location" placeholder="Enter delivery location">
+                </div>
+                
+                <div class="contact-info" id="contact-info">
+                    <div class="contact-details">
+                        <div class="contact-name-phone">
+                            <strong id="selected-contact-name"></strong>
+                            <div id="selected-contact-phone"></div>
+                        </div>
+                        <button class="clear-contact" id="clear-contact">Clear</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-utensils"></i> Restaurant & Order Details
+                </div>
+                <div class="input-group">
+                    <label for="restaurant-name">Restaurant Name</label>
+                    <select id="restaurant-name">
+                        <option value="">Select a restaurant</option>
+                        <option value="spice_paradise">Panthasala</option>
+                        <option value="tandoori_nights">Apurba Hotel</option>
+                        <option value="italian_bistro">Roll Corner</option>
+                        <option value="burger_kingdom">Aayan Biryani</option>
+                        <option value="sushi_haven">Indian Royal Biryani</option>
+                        <option value="mexican_fiesta">Jol Khabar</option>
+                        <option value="thai_orchid">Hoi Choi</option>
+                        <option value="dragon_wok">Home Kitchen</option>
+                        <option value="dragon_wok">Bong Pizza</option>
+                        <option value="dragon_wok">Ananya Kitchen</option>
+                        <option value="dragon_wok">Bharat Biryani</option>
+                        <option value="dragon_wok">Banglar Hesel</option>
+                        <option value="dragon_wok">The Curry Club</option>
+                        
+                    </select>
+                </div>
+                <div class="item-row">
+                    <div class="input-group item-name">
+                        <label for="item-name">Item Name</label>
+                        <input type="text" id="item-name" placeholder="Enter item name">
+                    </div>
+                    <div class="input-group item-quantity">
+                        <label for="item-quantity">Quantity</label>
+                        <input type="number" id="item-quantity" placeholder="Qty" min="1" value="1">
+                    </div>
+                    <div class="input-group item-price">
+                        <label for="item-price">Price (₹)</label>
+                        <input type="number" id="item-price" placeholder="Price" min="0" step="0.01">
+                    </div>
+                </div>
+                <div class="buttons-row">
+                    <button class="add-item-btn" id="add-item">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                    <button class="reset-btn" id="reset-btn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                
+                <div class="items-list" id="items-list">
+                    <!-- Items will be added here dynamically -->
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-receipt"></i> Additional Charges
+                </div>
+                <div class="input-group">
+                    <label for="container-charge">Container Charge (Optional)</label>
+                    <input type="number" id="container-charge" placeholder="0.00" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="delivery-charge">Delivery Charges</label>
+                    <input type="number" id="delivery-charge" placeholder="0.00" min="0" step="0.01">
+                </div>
+                
+                <div class="section-title" style="margin-top: 20px;">
+                    <i class="fas fa-tag"></i> Discount
+                </div>
+                <div class="discount-section">
+                    <div class="input-group discount-type">
+                        <label for="discount-type">Discount Type</label>
+                        <select id="discount-type">
+                            <option value="none">No Discount</option>
+                            <option value="amount">Amount (₹)</option>
+                            <option value="percent">Percentage (%)</option>
+                        </select>
+                    </div>
+                    <div class="input-group discount-value">
+                        <label for="discount-value">Discount Value</label>
+                        <input type="number" id="discount-value" placeholder="0.00" min="0" step="0.01" disabled>
+                    </div>
+                </div>
+                
+                <div class="payment-section">
+                    <div class="section-title">
+                        <i class="fas fa-credit-card"></i> Payment Method
+                    </div>
+                    <div class="input-group payment-method">
+                        <label for="payment-method">Select Payment Method</label>
+                        <select id="payment-method">
+                            <option value="cash">Cash on Delivery</option>
+                            <option value="online">Online Paid</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Hide Prices Checkbox -->
+                <div class="hide-prices-section">
+                    <div class="hide-prices-checkbox">
+                        <input type="checkbox" id="hide-prices">
+                        <label for="hide-prices">Hide prices (show only item names and quantities)</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preview-section">
+                <div class="preview-title">Order Preview</div>
+                <div class="preview-content" id="order-preview">
+                    Order details will appear here...
+                </div>
+                <div class="whatsapp-note">
+                    <span>Pro Tip:</span> Use asterisks (*) around text in WhatsApp to make it bold
+                </div>
+                <div class="action-buttons">
+                    <button class="copy-btn" id="copy-btn">
+                        <i class="far fa-copy"></i> Copy Order
+                    </button>
+                    <button class="share-btn" id="share-btn">
+                        <i class="fas fa-share-alt"></i> Share Order
+                    </button>
+                </div>
+            </div>
+            
+            <div class="api-info">
+                <h4>About Contact Integration</h4>
+                <p>This feature allows you to select contacts directly from your device's contact app:</p>
+                <ul>
+                    <li>On mobile devices, clicking "Contacts" will open your phone's contact app</li>
+                    <li>Select a contact to automatically fill name and phone number</li>
+                    <li>Works on both Android and iOS devices</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const addItemBtn = document.getElementById('add-item');
+            const resetBtn = document.getElementById('reset-btn');
+            const itemsList = document.getElementById('items-list');
+            const orderPreview = document.getElementById('order-preview');
+            const copyBtn = document.getElementById('copy-btn');
+            const shareBtn = document.getElementById('share-btn');
+            const itemNameInput = document.getElementById('item-name');
+            const discountTypeSelect = document.getElementById('discount-type');
+            const discountValueInput = document.getElementById('discount-value');
+            const paymentMethodSelect = document.getElementById('payment-method');
+            const contactBtn = document.getElementById('contact-btn');
+            const contactInfo = document.getElementById('contact-info');
+            const clearContactBtn = document.getElementById('clear-contact');
+            const selectedContactName = document.getElementById('selected-contact-name');
+            const selectedContactPhone = document.getElementById('selected-contact-phone');
+            const hidePricesCheckbox = document.getElementById('hide-prices');
+            
+            let items = [];
+            
+            // Format item name with first letter capital after space
+            itemNameInput.addEventListener('input', function() {
+                let cursorPosition = this.selectionStart;
+                let originalValue = this.value;
+                
+                // Capitalize first letter of each word
+                this.value = originalValue.replace(/\b\w/g, function(char) {
+                    return char.toUpperCase();
+                });
+                
+                // Restore cursor position
+                this.setSelectionRange(cursorPosition, cursorPosition);
+            });
+            
+            // Enable/disable discount value input based on discount type
+            discountTypeSelect.addEventListener('change', function() {
+                if (this.value === 'none') {
+                    discountValueInput.value = '';
+                    discountValueInput.disabled = true;
+                } else {
+                    discountValueInput.disabled = false;
+                }
+                updateOrderPreview();
+            });
+            
+            // Contact selection functionality
+            contactBtn.addEventListener('click', function() {
+                openContactPicker();
+            });
+            
+            // Clear selected contact
+            clearContactBtn.addEventListener('click', function() {
+                document.getElementById('customer-name').value = '';
+                document.getElementById('mobile-number').value = '';
+                contactInfo.classList.remove('show');
+                updateOrderPreview();
+            });
+            
+            // Open device contact picker
+            function openContactPicker() {
+                // Check if the Contact Picker API is supported
+                if ('contacts' in navigator && 'select' in navigator.contacts) {
+                    // Use the Contact Picker API (modern browsers)
+                    const props = ['name', 'tel'];
+                    const opts = { multiple: false };
+                    
+                    navigator.contacts.select(props, opts)
+                        .then(handleContactSelection)
+                        .catch(err => {
+                            console.error('Contact Picker API Error:', err);
+                            fallbackContactSelection();
+                        });
+                } else {
+                    // Fallback for browsers that don't support Contact Picker API
+                    fallbackContactSelection();
+                }
+            }
+            
+            // Handle contact selection from Contact Picker API
+            function handleContactSelection(contacts) {
+                if (contacts && contacts.length > 0) {
+                    const contact = contacts[0];
+                    const name = contact.name && contact.name.length > 0 ? contact.name[0] : 'Unknown';
+                    const phone = contact.tel && contact.tel.length > 0 ? contact.tel[0] : 'No phone number';
+                    
+                    // Update form fields
+                    document.getElementById('customer-name').value = name;
+                    document.getElementById('mobile-number').value = phone;
+                    
+                    // Show contact info
+                    selectedContactName.textContent = name;
+                    selectedContactPhone.textContent = phone;
+                    contactInfo.classList.add('show');
+                    
+                    updateOrderPreview();
+                }
+            }
+            
+            // Fallback contact selection method
+            function fallbackContactSelection() {
+                // For mobile devices, try to open the native contact app
+                if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                    // This is a simplified approach - in a real app, you'd use platform-specific methods
+                    alert('Please select a contact from your device\'s contact app and manually enter the details, or use the sample contacts below.');
+                    
+                    // Show sample contacts for demonstration
+                    showSampleContacts();
+                } else {
+                    alert('Contact selection is not supported in your browser. Please manually enter customer details.');
+                }
+            }
+            
+            // Show sample contacts for demonstration
+            function showSampleContacts() {
+                const sampleContacts = [
+                    { name: "Rajesh Kumar", phone: "9876543210" },
+                    { name: "Priya Sharma", phone: "8765432109" },
+                    { name: "Amit Patel", phone: "7654321098" },
+                    { name: "Sneha Gupta", phone: "6543210987" }
+                ];
+                
+                let contactList = "Sample Contacts (for demonstration):\n";
+                sampleContacts.forEach((contact, index) => {
+                    contactList += `${index + 1}. ${contact.name} - ${contact.phone}\n`;
+                });
+                
+                const selected = prompt(contactList + "\nEnter the number of the contact you want to use:");
+                if (selected && selected >= 1 && selected <= sampleContacts.length) {
+                    const contact = sampleContacts[selected - 1];
+                    document.getElementById('customer-name').value = contact.name;
+                    document.getElementById('mobile-number').value = contact.phone;
+                    
+                    // Show contact info
+                    selectedContactName.textContent = contact.name;
+                    selectedContactPhone.textContent = contact.phone;
+                    contactInfo.classList.add('show');
+                    
+                    updateOrderPreview();
+                }
+            }
+            
+            // Add item to the list
+            addItemBtn.addEventListener('click', function() {
+                const itemName = document.getElementById('item-name').value.trim();
+                const itemQuantity = parseInt(document.getElementById('item-quantity').value);
+                const itemPrice = parseFloat(document.getElementById('item-price').value);
+                
+                if (!itemName || isNaN(itemQuantity) || isNaN(itemPrice)) {
+                    alert('Please fill all item fields correctly');
+                    return;
+                }
+                
+                const itemTotal = itemQuantity * itemPrice;
+                const item = {
+                    name: itemName,
+                    quantity: itemQuantity,
+                    price: itemPrice,
+                    total: itemTotal
+                };
+                
+                items.push(item);
+                updateItemsList();
+                updateOrderPreview();
+                
+                // Clear input fields
+                document.getElementById('item-name').value = '';
+                document.getElementById('item-quantity').value = '1';
+                document.getElementById('item-price').value = '';
+            });
+            
+            // Reset form
+            resetBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to reset the form? All data will be lost.')) {
+                    document.getElementById('customer-name').value = '';
+                    document.getElementById('mobile-number').value = '';
+                    document.getElementById('location').value = '';
+                    document.getElementById('restaurant-name').value = '';
+                    document.getElementById('item-name').value = '';
+                    document.getElementById('item-quantity').value = '1';
+                    document.getElementById('item-price').value = '';
+                    document.getElementById('container-charge').value = '';
+                    document.getElementById('delivery-charge').value = '';
+                    document.getElementById('discount-type').value = 'none';
+                    document.getElementById('discount-value').value = '';
+                    document.getElementById('payment-method').value = 'cash';
+                    discountValueInput.disabled = true;
+                    contactInfo.classList.remove('show');
+                    hidePricesCheckbox.checked = false;
+                    
+                    items = [];
+                    updateItemsList();
+                    updateOrderPreview();
+                }
+            });
+            
+            // Update the items list display
+            function updateItemsList() {
+                itemsList.innerHTML = '';
+                
+                if (items.length === 0) {
+                    itemsList.innerHTML = '<div style="text-align: center; color: #777; padding: 15px;">No items added yet</div>';
+                    return;
+                }
+                
+                items.forEach((item, index) => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'item-display';
+                    
+                    itemElement.innerHTML = `
+                        <div class="item-info">
+                            <span>${item.quantity} x ${item.name}</span>
+                            <span>₹${item.total.toFixed(2)}</span>
+                        </div>
+                        <button class="delete-item" data-index="${index}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                    
+                    itemsList.appendChild(itemElement);
+                });
+                
+                // Add event listeners to delete buttons
+                document.querySelectorAll('.delete-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        items.splice(index, 1);
+                        updateItemsList();
+                        updateOrderPreview();
+                    });
+                });
+            }
+            
+            // Calculate discount
+            function calculateDiscount(subtotal) {
+                const discountType = document.getElementById('discount-type').value;
+                const discountValue = parseFloat(document.getElementById('discount-value').value) || 0;
+                
+                if (discountType === 'amount') {
+                    return Math.min(discountValue, subtotal);
+                } else if (discountType === 'percent') {
+                    return (subtotal * discountValue) / 100;
+                }
+                return 0;
+            }
+            
+            // Get payment method text
+            function getPaymentMethodText() {
+                const paymentMethod = document.getElementById('payment-method').value;
+                return paymentMethod === 'online' ? 'Online Paid' : 'Cash on Delivery';
+            }
+            
+            // Update the order preview
+            function updateOrderPreview() {
+                const customerName = document.getElementById('customer-name').value || 'Not provided';
+                const mobileNumber = document.getElementById('mobile-number').value || 'Not provided';
+                const location = document.getElementById('location').value || 'Not provided';
+                const restaurantSelect = document.getElementById('restaurant-name');
+                const restaurantName = restaurantSelect.options[restaurantSelect.selectedIndex].text || 'Not selected';
+                const containerCharge = parseFloat(document.getElementById('container-charge').value) || 0;
+                const deliveryCharge = parseFloat(document.getElementById('delivery-charge').value) || 0;
+                const paymentMethod = getPaymentMethodText();
+                const hidePrices = hidePricesCheckbox.checked;
+                
+                // Get current date and time
+                const now = new Date();
+                const dateTime = now.toLocaleString('en-IN', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                });
+                
+                let subtotal = items.reduce((sum, item) => sum + item.total, 0);
+                const discount = calculateDiscount(subtotal);
+                let grandTotal = subtotal + containerCharge + deliveryCharge - discount;
+                
+                let previewText = `*BONGO BITE - DELIVERY SERVICE*\n`;
+                previewText += `==============================\n\n`;
+                previewText += `*Order Date & Time:* ${dateTime}\n\n`;
+                previewText += `*CUSTOMER DETAILS:*\n`;
+                previewText += `Name: ${customerName}\n`;
+                previewText += `Mobile: ${mobileNumber}\n`;
+                previewText += `Location: ${location}\n\n`;
+                previewText += `*RESTAURANT:*\n`;
+                previewText += `*${restaurantName}*\n\n`;
+                
+                previewText += `*ORDER ITEMS:*\n`;
+                previewText += `==============================\n`;
+                
+                items.forEach(item => {
+                    if (hidePrices) {
+                        previewText += `${item.quantity} x ${item.name}\n`;
+                    } else {
+                        previewText += `${item.quantity} x ${item.name} - ₹${item.price.toFixed(2)} = ₹${item.total.toFixed(2)}\n`;
+                    }
+                });
+                
+                if (!hidePrices) {
+                    previewText += `\n*CHARGES:*\n`;
+                    previewText += `==============================\n`;
+                    previewText += `Subtotal: ₹${subtotal.toFixed(2)}\n`;
+                    
+                    if (containerCharge > 0) {
+                        previewText += `Container Charge: ₹${containerCharge.toFixed(2)}\n`;
+                    }
+                    
+                    if (deliveryCharge > 0) {
+                        previewText += `Delivery Charge: ₹${deliveryCharge.toFixed(2)}\n`;
+                    }
+                    
+                    if (discount > 0) {
+                        const discountType = document.getElementById('discount-type').value;
+                        const discountValue = parseFloat(document.getElementById('discount-value').value) || 0;
+                        
+                        if (discountType === 'amount') {
+                            previewText += `Discount (₹${discountValue.toFixed(2)}): -₹${discount.toFixed(2)}\n`;
+                        } else if (discountType === 'percent') {
+                            previewText += `Discount (${discountValue}%): -₹${discount.toFixed(2)}\n`;
+                        }
+                    }
+                    
+                    previewText += `==============================\n`;
+                }
+                
+                previewText += `*GRAND TOTAL: ₹${grandTotal.toFixed(2)}*\n\n`;
+                previewText += `*PAYMENT METHOD: ${paymentMethod}*\n\n`;
+                previewText += `==============================\n`;
+                previewText += `*Thank you for choosing Bongo Bite*.\n`;
+            
+                
+                orderPreview.textContent = previewText;
+            }
+            
+            // Toggle price visibility in preview
+            hidePricesCheckbox.addEventListener('change', updateOrderPreview);
+            
+            // Add event listeners to update preview when inputs change
+            document.querySelectorAll('input, select').forEach(input => {
+                if (input.id !== 'hide-prices') {
+                    input.addEventListener('input', updateOrderPreview);
+                    input.addEventListener('change', updateOrderPreview);
+                }
+            });
+            
+            // Copy order details to clipboard
+            copyBtn.addEventListener('click', function() {
+                const textToCopy = orderPreview.textContent;
+                
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    copyBtn.style.backgroundColor = '#27ae60';
+                    
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                        copyBtn.style.backgroundColor = '#2ecc71';
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                    alert('Failed to copy text to clipboard');
+                });
+            });
+            
+            // Share order details
+            shareBtn.addEventListener('click', function() {
+                const textToShare = orderPreview.textContent;
+                
+                // Check if the Web Share API is supported
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Bongo Bite Order',
+                        text: textToShare
+                    })
+                    .then(() => console.log('Order shared successfully'))
+                    .catch(err => {
+                        console.error('Error sharing:', err);
+                        fallbackShare(textToShare);
+                    });
+                } else {
+                    // Fallback for browsers that don't support Web Share API
+                    fallbackShare(textToShare);
+                }
+            });
+            
+            // Fallback share method
+            function fallbackShare(textToShare) {
+                // Try to open WhatsApp with the order details
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(textToShare)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+            
+            // Initialize the preview
+            updateItemsList();
+            updateOrderPreview();
+        });
+    </script>
+</body>
+</html>
